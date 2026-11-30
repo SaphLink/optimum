@@ -596,9 +596,14 @@ const page = () => {
           consultation.
         </SectionDescription>
         <form
-          action={`https://formsubmit.co/${process.env.NEXT_PUBLIC_EMAIL}`}
+          action="https://api.web3forms.com/submit"
           method="POST"
         >
+          <input type="hidden" name="access_key" value="a716156d-540b-46e2-b5c5-92fe9efc84c5" />
+          <input type="hidden" name="redirect" value="https://optimumlaserhairremoval.com/thank-you?form=about-us" />
+          <input type="hidden" name="from_name" value="Optimum Laser Website" />
+          <input type="hidden" name="subject" value="New Optimum Laser lead — About Us" />
+          <input type="hidden" name="form_name" value="about-us" />
           <div className="w-full mb-[4rem] flex flex-col gap-[1rem] justify-center items-center">
             <DoubleInput>
               <Input name="name" placeholder="Your Name" half />
