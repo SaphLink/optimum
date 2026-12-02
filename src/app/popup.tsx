@@ -25,8 +25,8 @@ function OfferPackages({ compact = false }: { compact?: boolean }) {
 
 function PopupOffer() {
   return <div className="max-h-[calc(100dvh-24px)] overflow-y-auto px-4 pb-4 pt-16 text-center sm:px-6 sm:pb-6" style={sans}>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&amp;family=Playfair+Display:ital,wght@1,500&amp;display=swap" />
-    <h2 className="text-3xl font-normal leading-tight text-[#35281e] sm:text-4xl" id="popup-special-title" style={{ fontFamily: "Outfit, Segoe UI, sans-serif" }}>Up to <strong className="font-bold">50% OFF</strong> Select Laser Hair Removal Packages</h2>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;750&amp;family=Playfair+Display:ital,wght@1,500&amp;display=swap" />
+    <h2 className="text-[clamp(22px,6vw,28px)] font-medium leading-[1.14] text-[#35281e]" id="popup-special-title" style={{ fontFamily: "DM Sans, Segoe UI, sans-serif", textWrap: "balance" }}><span className="mb-1 block text-[1.2em]">Up to <strong className="font-[750] text-[#750c32]">50% OFF</strong></span> Select Laser Hair Removal Packages</h2>
     <p className="mt-2 text-[17px] font-medium italic text-[#8a593d]" style={{ fontFamily: "Playfair Display, Georgia, serif" }}>Limited Time Deal</p>
     <form action="https://api.web3forms.com/submit" className="mt-4 grid gap-2 text-left" method="POST">
       <input name="access_key" type="hidden" value="a716156d-540b-46e2-b5c5-92fe9efc84c5" /><input name="redirect" type="hidden" value="https://optimumlaserhairremoval.com/thank-you?form=popup" /><input name="from_name" type="hidden" value="Optimum Laser Website" /><input name="subject" type="hidden" value="New Optimum Laser lead — popup" /><input name="form_source" type="hidden" value="Black Friday package popup" /><input name="form_name" type="hidden" value="popup" /><input name="offer" type="hidden" value="Black Friday package popup" /><input aria-hidden="true" autoComplete="off" className="hidden" name="_honey" tabIndex={-1} type="text" />
