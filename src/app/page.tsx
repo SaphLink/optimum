@@ -55,6 +55,7 @@ export default function Home() {
         <video
           ref={montage}
           className="pointer-events-none absolute inset-0 h-full w-full object-contain lg:object-cover"
+          style={{ filter: "saturate(0.84) contrast(1.04) brightness(1.035)" }}
           src="/videos/optimum-homepage.mp4"
           poster="/videos/optimum-homepage-poster.webp"
           preload="auto"
