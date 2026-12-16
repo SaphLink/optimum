@@ -1,0 +1,10 @@
+.consultation-popup{padding:48px 24px 20px;max-height:calc(100dvh - 24px)}
+.consultation-popup h2{font-size:26px!important;line-height:1.15!important}
+.consultation-popup-form{display:grid;gap:8px;margin-top:16px}
+.consultation-popup-form>button,.consultation-popup-form>p,.consultation-popup-form>div{grid-column:1/-1}
+.consultation-popup-form>button{padding:12px 10px;font-size:14px;min-height:44px}
+.consultation-popup-form label{font-size:12px;line-height:16px;min-width:0}
+.consultation-popup-form input:not([type=hidden]):not([type=checkbox]),.consultation-popup-form select{height:44px;min-height:44px;font-size:16px;box-sizing:border-box}
+@media(max-width:640px){.consultation-popup{padding:46px 16px 16px}.consultation-popup h2{font-size:22px!important}.consultation-popup>p{font-size:15px;margin-top:6px}.consultation-popup-form{gap:7px;margin-top:12px}}
+@media(max-height:700px){.consultation-popup{padding:44px 16px 12px}.consultation-popup h2{font-size:21px!important}.consultation-popup>p{font-size:14px;line-height:18px;margin-top:5px}.consultation-popup-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:12px;gap:9px 10px}.consultation-popup-form>p{margin:0;font-size:10px;line-height:14px}.consultation-popup-form>button{font-size:13px}}
+@media(max-height:450px) and (min-width:600px){.consultation-popup{padding-top:24px}.consultation-popup h2{font-size:18px!important}.consultation-popup h2>span{display:inline!important;margin-right:8px}.consultation-popup-form{gap:5px 10px;margin-top:6px}}
