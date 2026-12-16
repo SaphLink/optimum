@@ -182,7 +182,7 @@ const page = () => {
         </div>
       </div>
       {/* Inline tablet overrides to ensure immediate effect on iPad Mini */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (min-width: 740px) and (max-width: 820px) {
           // .pigment-hero-box { padding: 0.55rem 0.9rem !important; border-radius: 12px !important; }
           .pigment-hero-box .title { font-size: 2rem !important; line-height: 1.05 !important; white-space: normal !important; }
@@ -198,7 +198,7 @@ const page = () => {
         @media (min-width: 1201px) and (max-width: 1279px) {
           .pigment-hero-box { transform: scale(0.72) !important; transform-origin: top left !important; max-width: 560px !important; }
         }
-      `}</style>
+      ` }} />
 
       <FlowerSection
         showMap={true}
@@ -645,5 +645,6 @@ const page = () => {
 };
 
 export default page;
+
 
 
