@@ -1,4 +1,5 @@
 "use client";
+import ProtectedLeadForm from "@/components/ProtectedLeadForm";
 import Slider from "@/components/Slider";
 import Section, {
   SectionDescription,
@@ -581,10 +582,13 @@ const page = () => {
           Please provide your contact information to help us schedule your free
           consultation.
         </SectionDescription>
-        <form
-          action={`https://formsubmit.co/${process.env.NEXT_PUBLIC_EMAIL}`}
+        <ProtectedLeadForm
+          action="https://api.web3forms.com/submit"
           method="POST"
         >
+          <input type="hidden" name="access_key" value="a716156d-540b-46e2-b5c5-92fe9efc84c5" />
+          <input type="hidden" name="form_name" value="services/pigmentation-service" />
+          <input type="hidden" name="redirect" value="https://optimumlaserhairremoval.com/thank-you?form=services/pigmentation-service" />
           <div
             className="w-full mb-[4rem] flex flex-col gap-[1rem] justify-center items-center"
             data-aos="fade-up"
@@ -608,7 +612,7 @@ const page = () => {
           >
             BOOK NOW
           </CustomButton>
-        </form>
+        </ProtectedLeadForm>
         <div className="flex justify-center items-center gap-4 mt-4">
           <a href="https://www.facebook.com/OptimumLaserInc/" target="_blank">
             <StyledIcons iconColor="black" borderColor="black">
@@ -641,3 +645,4 @@ const page = () => {
 };
 
 export default page;
+
