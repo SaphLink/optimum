@@ -607,11 +607,11 @@ const page = () => {
           <input type="hidden" name="form_name" value="about-us" />
           <div className="w-full mb-[4rem] flex flex-col gap-[1rem] justify-center items-center">
             <DoubleInput>
-              <Input name="name" placeholder="Your Name" half />
-              <Input name="email" placeholder="Email" half />
+              <Input required autoComplete="name" maxLength={100} name="name" placeholder="Your Name" half />
+              <Input type="email" autoComplete="email" maxLength={254} name="email" placeholder="Email" half />
             </DoubleInput>
             <DoubleInput>
-              <Input name="phone number" placeholder="Phone Number" half />
+              <Input required type="tel" autoComplete="tel" inputMode="tel" maxLength={30} name="phone number" placeholder="Phone Number" half />
               <Input name="address" placeholder="Address" half />
             </DoubleInput>
             <Input name="date and time" placeholder="Date and Time" />
@@ -633,4 +633,5 @@ const page = () => {
 };
 
 export default page;
+
 
