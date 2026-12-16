@@ -1,4 +1,5 @@
 "use client";
+import ProtectedLeadForm from "@/components/ProtectedLeadForm";
 import Input, { DoubleInput } from "@/components/Input";
 import CustomButton from "@/components/button";
 import Footer, { FooterIcon, SocialIcons } from "@/components/footer";
@@ -488,10 +489,13 @@ const page = () => {
           Please provide your contact information to help us schedule your free
           consultation.
         </SectionDescription>
-        <form
-          action={`https://formsubmit.co/${process.env.NEXT_PUBLIC_EMAIL}`}
+        <ProtectedLeadForm
+          action="https://api.web3forms.com/submit"
           method="POST"
         >
+          <input type="hidden" name="access_key" value="a716156d-540b-46e2-b5c5-92fe9efc84c5" />
+          <input type="hidden" name="form_name" value="services/vein-removal" />
+          <input type="hidden" name="redirect" value="https://optimumlaserhairremoval.com/thank-you?form=services/vein-removal" />
           <div className="w-full mb-[4rem] flex flex-col gap-[1rem] justify-center items-center">
             <DoubleInput>
               <Input name="name" placeholder="Your Name" half />
@@ -511,7 +515,7 @@ const page = () => {
           >
             BOOK NOW
           </CustomButton>
-        </form>
+        </ProtectedLeadForm>
         <div className="flex justify-center items-center gap-4 mt-4">
           <a href="https://www.facebook.com/OptimumLaserInc/" target="_blank">
             <StyledIcons iconColor="black" borderColor="black">
@@ -545,3 +549,4 @@ const page = () => {
 };
 
 export default page;
+
