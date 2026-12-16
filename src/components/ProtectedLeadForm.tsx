@@ -32,7 +32,7 @@ function loadCaptcha() {
   });
   return captchaLoader;
 }
-export default function ProtectedLeadForm({children, ...props}: FormHTMLAttributes<HTMLFormElement>) {
+export default function ProtectedLeadForm({children, onSubmit, ...props}: FormHTMLAttributes<HTMLFormElement>) {
   const container = useRef<HTMLDivElement>(null);
   const widget = useRef<string>();
   const verified = useRef(false);
@@ -53,7 +53,9 @@ export default function ProtectedLeadForm({children, ...props}: FormHTMLAttribut
     };
   }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
-    if (verified.current) return;
+    if (verified.current) { onSubmit?.(event); return; }
+    onSubmit?.(event);
+    if (event.defaultPrevented) return;
     event.preventDefault();
     if (pending.current) return;
     const form = event.currentTarget;
@@ -92,3 +94,4 @@ export default function ProtectedLeadForm({children, ...props}: FormHTMLAttribut
     <p className="text-center text-[10px] leading-relaxed text-[#786653]">Protected by hCaptcha. Its <a className="underline" href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> and <a className="underline" href="https://www.hcaptcha.com/terms" target="_blank" rel="noreferrer">Terms</a> apply.</p>
   </form>;
 }
+
