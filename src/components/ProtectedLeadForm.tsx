@@ -59,6 +59,13 @@ export default function ProtectedLeadForm({children, onSubmit, ...props}: FormHT
     event.preventDefault();
     if (pending.current) return;
     const form = event.currentTarget;
+    const name = form.elements.namedItem("name") as HTMLInputElement | null;
+    const phone = (form.elements.namedItem("phone") || form.elements.namedItem("phone number")) as HTMLInputElement | null;
+    if (name && !name.value.trim()) name.setCustomValidity("Please enter your name.");
+    if (phone) {
+      const digits = phone.value.replace(/\D/g, "");
+      if (digits.length < 10 || digits.length > 15) phone.setCustomValidity("Please enter a valid phone number, including area code.");
+    }
     if (!form.reportValidity()) return;
     pending.current = true;
     setBusy(true);
@@ -85,7 +92,11 @@ export default function ProtectedLeadForm({children, onSubmit, ...props}: FormHT
       setBusy(false);
     }
   }
-  return <form {...props} onSubmit={submit} aria-busy={busy}>
+  return <form {...props} onSubmit={submit} aria-busy={busy} onInput={event => {
+    const field = event.target;
+    if (field instanceof HTMLInputElement && ["name", "phone", "phone number"].includes(field.name)) field.setCustomValidity("");
+    props.onInput?.(event);
+  }}>
     {children}
     <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off" style={{display: "none"}} />
     <div ref={container} />
@@ -94,4 +105,5 @@ export default function ProtectedLeadForm({children, onSubmit, ...props}: FormHT
     <p className="text-center text-[10px] leading-relaxed text-[#786653]">Protected by hCaptcha. Its <a className="underline" href="https://www.hcaptcha.com/privacy" target="_blank" rel="noreferrer">Privacy Policy</a> and <a className="underline" href="https://www.hcaptcha.com/terms" target="_blank" rel="noreferrer">Terms</a> apply.</p>
   </form>;
 }
+
 
