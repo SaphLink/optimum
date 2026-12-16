@@ -1,4 +1,5 @@
 "use client";
+import ProtectedLeadForm from "@/components/ProtectedLeadForm";
 import Slider from "@/components/Slider";
 import Section, {
   SectionDescription,
@@ -595,7 +596,7 @@ const page = () => {
           Please provide your contact information to help us schedule your free
           consultation.
         </SectionDescription>
-        <form
+        <ProtectedLeadForm
           action="https://api.web3forms.com/submit"
           method="POST"
         >
@@ -624,7 +625,7 @@ const page = () => {
           >
             BOOK NOW
           </CustomButton>
-        </form>
+        </ProtectedLeadForm>
       </div>
       <Footer />
     </div>
@@ -632,3 +633,4 @@ const page = () => {
 };
 
 export default page;
+
