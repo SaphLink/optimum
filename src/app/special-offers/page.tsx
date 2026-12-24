@@ -98,6 +98,5 @@ export default function SpecialOffers(){
         <a className="book" href={booking} aria-label={"Book now for "+title+" with DaySmart"}>Book Now &nbsp;→</a>
       </section>)}
     </div>
-    <a href="/contact-us" style={{display:'inline-block',marginTop:32,textDecoration:'underline'}}>Request a free consultation</a>
   </main>;
 }
