@@ -89,9 +89,9 @@ export default function Navbar() {
 						transition: "0.2s",
 					}}
 				>
-					<ul
+					<style>{`@media(min-width:1024px) and (max-width:1350px){#ol-menu>li>a,#ol-menu>li>div{font-size:12px!important;letter-spacing:.4px!important;white-space:nowrap}}@media(max-width:1023px){#ol-menu{gap:18px;max-height:calc(100dvh - 105px);overflow-y:auto}#ol-menu[data-expanded=true]{padding-bottom:50px}}`}</style><ul data-expanded={menuOpen} id="ol-menu"
 						className={`items-center min-h-0 flex-1 justify-start lg:justify-evenly duration-200 flex lg:p-0  flex-col lg:flex-row gap-[2rem] ${
-							menuOpen ? "min-h-[100vh]" : ""
+							menuOpen ? "min-h-0" : ""
 						} lg:gap-0  lg:mt-0 ${styles.navbarItems}`}
 					>
 						<li>
@@ -124,7 +124,7 @@ export default function Navbar() {
 								className={`cursor-pointer ${styles.myLink} ${isActive('/services') ? 'font-[900]' : ''}`}
 							>
 								<div className="flex items-center justify-center gap-[10px]">
-									OUR SERVICES{" "}
+									SERVICES{" "}
 									<GoTriangleDown
 										size={20}
 										className={`inline-block ${
@@ -201,8 +201,11 @@ export default function Navbar() {
 							</div>
 						</li>
 						<li>
-							<a href={"/about-us"} className={`${styles.myLink} ${isActive('/about-us') ? 'font-[900]' : ''}`}>
-								ABOUT US
+							<a href="/special-offers" className={styles.myLink} aria-current={isActive('/special-offers') ? 'page' : undefined} onClick={()=>setMenuOpen(false)} style={{color:'#8a502f',fontWeight:800}}>SPECIAL OFFERS</a>
+            </li>
+            <li>
+              <a href={"/about-us"} className={`${styles.myLink} ${isActive('/about-us') ? 'font-[900]' : ''}`}>
+								ABOUT
 							</a>
 						</li>
 						<li>
@@ -210,12 +213,13 @@ export default function Navbar() {
 						</li>
 						<li>
 							<a href={"/contact-us"} className={`${styles.myLink} ${isActive('/contact-us') ? 'font-[900]' : ''}`}>
-								CONTACT US
+								CONTACT
 							</a>
 						</li>
-					</ul>
-				</div>
-			</nav>
+					<li><a href={"https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772"} className={styles.myLink} style={{background:'#503628',color:'white',borderRadius:32,padding:'12px 16px',display:'inline-block'}}>BOOK NOW</a></li>
+          </ul>
+        </div>
+      </nav>
 		</>
 	);
 }
