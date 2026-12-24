@@ -47,8 +47,11 @@ export default function ContactPage() {
     };
   }, []);
   return <main id="contact-page"><div className="layout"><section className="intro">
-    <p className="eyebrow">OPTIMUM LASER · MANHASSET</p><h1>Your free <em>consultation.</em></h1>
-  </section><section className="formbox" aria-label="Consultation request form"><p className="small">* Required fields</p>
+    <style>{`#contact-page .layout>section{min-width:0;overflow-wrap:anywhere}#contact-page .intro h1{font-size:clamp(31px,8.7vw,52px)!important;letter-spacing:-1.5px}#contact-page .intro p{font:21px/1.45 Georgia,serif!important;margin:20px 0 10px}#contact-page .intro ul{list-style:none;padding:0;margin:0}#contact-page .intro li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #e5d4bf}#contact-page .intro li:last-child{border:0;font-weight:700}#contact-page .intro li:before{content:'✓';color:#96613c}#contact-page .formbox h2{font-size:clamp(26px,4vw,33px)!important}#contact-page .formbox em{color:#8a593d}#contact-page .formbox button{white-space:normal;height:auto}@media(min-width:900px){#contact-page .layout{max-width:1140px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;align-items:center}}`}</style>
+    <h1>Experience the<br/>Optimum Laser <em>Difference</em></h1>
+    <p>Your complimentary 20-minute consultation includes</p>
+    <ul><li>Professional skin and hair assessment</li><li>Complimentary laser patch test</li><li>Personalized treatment recommendations</li><li>Customized pricing and package options</li><li>No obligation to purchase</li></ul>
+  </section><section className="formbox" aria-label="Consultation request form"><h2>Your free <em>consultation.</em></h2><p className="small">* Required fields</p>
   <ProtectedLeadForm action="https://api.web3forms.com/submit" method="POST" onSubmit={event => {
     const phone = event.currentTarget.elements.namedItem("phone") as HTMLInputElement;
     const digits = phone.value.replace(/[^0-9]/g, "");
