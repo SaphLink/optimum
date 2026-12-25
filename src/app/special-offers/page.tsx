@@ -107,13 +107,7 @@ export default function SpecialOffers(){
         </figure>
         <div className="totals">
           <h2>Six-session package totals</h2>
-          <dl>{areas.map(([labels,,,total])=><div key={labels.join(' ')}><dt>{labels.join(' ')}</dt><dd>{'
-        <a className="book" href={booking} aria-label={"Book now for "+title+" with DaySmart"}>Book Now &nbsp;→</a>
-      </section>)}
-    </div>
-  </main>;
-}
-+total.toLocaleString('en-US')}</dd></div>)}</dl>
+          <dl>{areas.map(([labels,,,total])=><div key={labels.join(' ')}><dt>{labels.join(' ')}</dt><dd>${total.toLocaleString("en-US")}</dd></div>)}</dl>
           <p>Per-session prices above are approximate.</p>
         </div>
         <a className="book" href={booking} aria-label={"Book now for "+title+" with DaySmart"}>Book Now &nbsp;→</a>
