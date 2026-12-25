@@ -5,10 +5,16 @@ import React, { useCallback, useEffect, useRef } from "react";
 const booking = "https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
 function PopupOffer(){
   return <div id="ol-winter">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;750&amp;display=swap" />
     <style>{`
 #ol-winter{position:relative;padding:40px 32px 25px;text-align:center;color:#39271f;background:linear-gradient(154deg,#f9e7d4,#fffaf5 60%);font:16px/1.5 'Segoe UI',Arial,sans-serif}
 #ol-winter p{margin:0;font:inherit}#ol-winter .season{font:bold 11px/1.5 Arial;letter-spacing:2px;color:#854931}
-#ol-winter h2{font:normal clamp(40px,6vw,61px)/1.03 Georgia,serif;letter-spacing:-.045em;color:#793a38;margin:8px 0 14px}
+#ol-winter h2{font:500 26px/1.15 "DM Sans","Segoe UI",sans-serif!important;letter-spacing:normal;color:#35281e;margin:8px 0 14px}
+#ol-winter h2>span{display:block;font-size:1.2em;font-family:inherit;font-weight:500}
+#ol-winter h2 .discount{font-family:inherit;font-size:inherit;font-weight:750;color:#750c32}
+@media(max-width:640px){#ol-winter h2{font-size:22px!important}}
+@media(max-height:700px){#ol-winter h2{font-size:21px!important}}
+@media(max-height:450px) and (min-width:600px){#ol-winter h2{font-size:18px!important}}
 #ol-winter .rates{margin:18px 0 10px;border-top:1px solid #e6d6c8}
 #ol-winter .rates>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e6d6c8}
 #ol-winter b{font-weight:600;font-size:18px}#ol-winter strong{font:normal 28px Georgia}#ol-winter del{margin-right:12px;color:#815f51}
@@ -18,7 +24,7 @@ function PopupOffer(){
 @media(max-width:760px){#ol-winter{padding:42px 19px 20px}#ol-winter .season{font-size:10px}#ol-winter b{font-size:16px}#ol-winter strong{font-size:23px}#ol-winter del{font-size:14px;margin-right:6px}}
     `}</style>
     <p className="season">HOLIDAY WINTER SPECIAL</p>
-    <h2 id="popup-special-title">Up to 50% OFF</h2>
+    <h2 id="popup-special-title"><span>Up to <strong className="discount">50% OFF</strong></span></h2>
     <p>Select laser hair removal packages</p>
     <div className="rates">
       <div><b>Brazilian</b><span><del>$200</del><strong>$99</strong></span></div>
