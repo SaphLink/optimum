@@ -710,7 +710,8 @@ const page = () => {
           Please provide your contact information to help us schedule your free
           consultation.
         </SectionDescription>
-        <ProtectedLeadForm
+        <CustomButton href="#consultation" type="secondary" center className="mb-4">BOOK NOW</CustomButton>
+          <ProtectedLeadForm
           action="https://api.web3forms.com/submit"
           method="POST"
         >
@@ -734,7 +735,7 @@ const page = () => {
             className="md:min-w-[500px] mb-[2rem]"
             center
           >
-            BOOK NOW
+            SEND INQUIRY
           </CustomButton>
         </ProtectedLeadForm>
         <div className="flex justify-center items-center gap-4 mt-4">
