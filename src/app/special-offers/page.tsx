@@ -10,6 +10,7 @@ const groups = [
           "Full Face"
         ],
         150,
+        83,
         499
       ],
       [
@@ -17,6 +18,7 @@ const groups = [
           "Brazilian"
         ],
         200,
+        99,
         599
       ],
       [
@@ -26,6 +28,7 @@ const groups = [
           "Underarms"
         ],
         466,
+        233,
         1399
       ]
     ]
@@ -40,6 +43,7 @@ const groups = [
           "Full Back"
         ],
         250,
+        130,
         799
       ],
       [
@@ -48,6 +52,7 @@ const groups = [
           "Front Neck"
         ],
         100,
+        59,
         350
       ],
       [
@@ -56,6 +61,7 @@ const groups = [
           "Brazilian"
         ],
         250,
+        130,
         799
       ]
     ]
@@ -89,9 +95,9 @@ export default function SpecialOffers(){
         <figure>
           <Image unoptimized src={"/images/"+encodeURIComponent(image)} alt={title+" — 50% OFF. Price per session"} width={1122} height={1402} />
           <div className="panel">
-            {areas.map(([labels,regular,total])=><div className="offer-price" key={labels.join(' ')}>
+            {areas.map(([labels,regular,rate,total])=><div className="offer-price" key={labels.join(' ')}>
               <div className="area-name">{labels.map(label=><div key={label}>{label}</div>)}<div className="package-sum">${total.toLocaleString("en-US")} total</div></div>
-              <div className="price"><del><span className="sr-only">Regular price </span>${regular}</del><span className="sr-only">Average per session </span>${(total/6).toFixed(2)}</div>
+              <div className="price"><del><span className="sr-only">Regular price </span>${regular}</del><span className="sr-only">Offer price per session </span>${rate}</div>
             </div>)}
             <div className="terms">Six sessions per package</div>
           </div>
