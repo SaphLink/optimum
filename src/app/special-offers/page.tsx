@@ -10,14 +10,16 @@ const groups = [
           "Full Face"
         ],
         150,
-        83
+        83,
+        499
       ],
       [
         [
           "Brazilian"
         ],
         200,
-        99
+        99,
+        599
       ],
       [
         [
@@ -26,7 +28,8 @@ const groups = [
           "Underarms"
         ],
         466,
-        233
+        233,
+        1399
       ]
     ]
   },
@@ -40,7 +43,8 @@ const groups = [
           "Full Back"
         ],
         250,
-        130
+        130,
+        799
       ],
       [
         [
@@ -48,7 +52,8 @@ const groups = [
           "Front Neck"
         ],
         100,
-        59
+        59,
+        350
       ],
       [
         [
@@ -56,7 +61,8 @@ const groups = [
           "Brazilian"
         ],
         250,
-        130
+        130,
+        799
       ]
     ]
   }
@@ -78,6 +84,10 @@ export default function SpecialOffers(){
 #ol-offers del{display:block;font:normal 3.8cqw/1.2 Arial;color:#754f3b;text-decoration-thickness:.38cqw}
 #ol-offers .terms{margin:2cqw 0 0;font:italic 3.55cqw/1.18 Georgia}
 #ol-offers .book{display:block;text-decoration:none;margin-top:14px;background:#503628;color:white;padding:15px;border-radius:40px;font:600 18px 'Segoe UI',sans-serif}
+#ol-offers .totals{margin:18px 0 0;text-align:left;color:#39291f;font:16px/1.4 'Segoe UI',sans-serif}
+#ol-offers .totals h2{font:normal 25px/1.2 Georgia;margin:0 0 8px}
+#ol-offers .totals dl{margin:0}#ol-offers .totals dl>div{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ddc5ad}
+#ol-offers .totals dd{font-weight:700;margin:0;white-space:nowrap}#ol-offers .totals p{font-size:14px;margin:8px 0 0;color:#694b3e}
 #ol-offers .book:hover{background:#774e36}
 @media(max-width:1023px){#ol-offers{padding-top:130px}}
 @media(max-width:760px){#ol-offers .cards{grid-template-columns:1fr;max-width:490px}#ol-offers h1{margin-bottom:18px}}
@@ -92,9 +102,20 @@ export default function SpecialOffers(){
               <div aria-label={labels.join(' ')}>{labels.map(label=><div key={label}>{label}</div>)}</div>
               <div className="price"><del><span className="sr-only">Regular price </span>${regular}</del><span className="sr-only">Offer price </span>${rate}</div>
             </div>)}
-            <div className="terms">With a six-session package</div>
+            <div className="terms">Approx. rate with 6 sessions</div>
           </div>
         </figure>
+        <div className="totals">
+          <h2>Six-session package totals</h2>
+          <dl>{areas.map(([labels,,,total])=><div key={labels.join(' ')}><dt>{labels.join(' ')}</dt><dd>{'
+        <a className="book" href={booking} aria-label={"Book now for "+title+" with DaySmart"}>Book Now &nbsp;→</a>
+      </section>)}
+    </div>
+  </main>;
+}
++total.toLocaleString('en-US')}</dd></div>)}</dl>
+          <p>Per-session prices above are approximate.</p>
+        </div>
         <a className="book" href={booking} aria-label={"Book now for "+title+" with DaySmart"}>Book Now &nbsp;→</a>
       </section>)}
     </div>
