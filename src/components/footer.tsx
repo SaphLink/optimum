@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { BiLogoFacebook } from "react-icons/bi";
 import { AiOutlineInstagram } from "react-icons/ai";
-import { FaPhoneAlt } from "react-icons/fa";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { GrMail } from "react-icons/gr";
 import Link from "next/link";
 import styles from "@/styles/navbar.module.css";
@@ -37,13 +37,14 @@ const FooterLeft = styled.div`
 
 export const SocialIcons = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
+  gap: clamp(8px, 2vw, 24px);
 
   @media only screen and (max-width: 1024px) {
     align-items: center;
-    gap: 2rem;
+    gap: clamp(8px, 2vw, 24px);
   }
 `;
 
@@ -168,6 +169,7 @@ const Footer = () => (
               <AiOutlineInstagram size={30} />
             </FooterIcon>
           </a>
+          <a href="https://wa.me/15166690634" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="Chat with Optimum Laser on WhatsApp (opens in a new tab)"><FooterIcon><FaWhatsapp size={28} aria-hidden="true" /></FooterIcon></a>
           <a href="tel:516-495-4908">
             <FooterIcon>
               <FaPhoneAlt size={20} />
