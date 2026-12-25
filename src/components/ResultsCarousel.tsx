@@ -32,7 +32,7 @@ export default function ResultsCarousel() {
       </figure>)}
     </div>
     <div className={styles.bottom}><div className={styles.controls}><span aria-live="polite">{active + 1} / {items.length}</span><button type="button" aria-label="Previous results" disabled={active === 0} onClick={() => go(active - 1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" aria-label="Next results" disabled={active === items.length - 1} onClick={() => go(active + 1)}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
-    <a className={styles.cta} href="/contact-us">Request a Free Consultation</a>
+    <a className={styles.cta} href={"https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772"}>Book Now</a>
   </section>;
 }
 

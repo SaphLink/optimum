@@ -31,7 +31,7 @@ const buttonTypes = {
 };
 
 const CustomButton: React.FC<CustomButtonProps> = ({ children, center, href, onClick, style, className, type, submit }) => {
-  const bookingUrl = "https://optimumlaserhairremoval.myonlineappointment.com/Booking/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
+  const bookingUrl = "https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
   const resolvedHref = href === "#consultation" ? bookingUrl : href;
   // @ts-ignore
   const btnClass = type ? buttonTypes[type]?.classname || "" : "";
