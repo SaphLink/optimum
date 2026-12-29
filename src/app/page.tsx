@@ -93,7 +93,7 @@ export default function Home() {
 <div className="fields">
 <label>First name<input name="name" required autoComplete="given-name"/></label><label>Mobile number<input type="tel" name="phone" required autoComplete="tel"/></label>
 <label className="wide">Email address <small>(optional)</small><input type="email" name="email" autoComplete="email"/></label>
-<label>Treatment area<select name="treatment_area" required><option value="">Select an area</option><option>Full face</option><option>Brazilian</option><option>Underarms</option><option>Full legs</option><option>Full legs + Brazilian + underarms</option><option>Men’s full back</option><option>Men’s front neck</option><option>Men’s Brazilian</option><option>Multiple areas or other</option></select></label>
+<label>Treatment area<select name="treatment_area" required><option value="">Select an area</option><option>Face</option><option>Underarms</option><option>Arms</option><option>Legs</option><option>Brazilian</option><option>Chest &amp; Abs</option><option>Full Back</option><option>Shoulders</option><option>Neck</option><option>Multiple Areas</option></select></label>
 <label>When would you like to start?<select name="start_time" required><option value="">Select a timeframe</option><option>As soon as possible</option><option>Within 30 days</option><option>Just researching</option></select></label>
 <button type="submit" className="wide">Get My Personalized Pricing →</button>
 <small className="wide fine">By submitting, you agree to receive texts from Optimum Laser about your inquiry. Message and data rates may apply. Reply STOP to opt out.</small></div></ProtectedLeadForm></section>
