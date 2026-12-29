@@ -3,7 +3,7 @@ import { modal } from "@/components/modal";
 import { IoCloseSharp } from "react-icons/io5";
 import React, { useCallback, useEffect, useRef } from "react";
 const booking = "https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
-function PopupOffer(){
+function PopupOffer({close}: {close: () => void}){
   return <div id="ol-winter">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;750&amp;display=swap" />
     <style>{`
@@ -33,6 +33,15 @@ function PopupOffer(){
     <p className="note">Approx. per session with a six-session package.</p>
     <a className="primary" href="/special-offers">View All Offers →</a>
     <a href={booking}>Book an Appointment</a>
+    <p style={{fontSize:14,marginTop:17}}>Have questions about pricing?</p>
+    <button type="button" style={{fontWeight:600,textDecoration:"underline",textUnderlineOffset:4,color:"#773d2b",padding:6,minHeight:44}} onClick={() => {
+      close();
+      window.setTimeout(() => {
+        const section = document.getElementById("estimate");
+        section?.focus({preventScroll:true});
+        section?.scrollIntoView({block:"start",behavior:"instant" as ScrollBehavior});
+      },100);
+    }}>Get a personalized quote →</button>
   </div>;
 }
 
@@ -44,12 +53,12 @@ export function useOfferPopup(onExit?: () => void) {
     if (open.current) return;
     shown.current = true;
     open.current = true;
-    void modal(({ show, proceed }: any) => <div className="fixed inset-0 z-[500] flex items-center justify-center p-3 sm:p-6"><div className={show ? "absolute inset-0 bg-[#271b15]/65 backdrop-blur-[2px]" : "pointer-events-none absolute inset-0 opacity-0"} onClick={proceed} /><section aria-labelledby="popup-special-title" aria-modal="true" className={"relative w-full max-w-[480px] max-h-[94dvh] overflow-y-auto rounded-[23px] bg-[#fffdfb] text-[#35281e] shadow-2xl transition " + (show ? "pointer-events-auto" : "pointer-events-none opacity-0")} role="dialog"><button aria-label="Close winter special" className="absolute right-1 top-1 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-[#35281e]" onClick={proceed} type="button"><IoCloseSharp className="text-2xl" /></button><PopupOffer /></section></div>).then(onExit).finally(() => { open.current = false; });
+    void modal(({ show, proceed }: any) => <div className="fixed inset-0 z-[500] flex items-center justify-center p-3 sm:p-6"><div className={show ? "absolute inset-0 bg-[#271b15]/65 backdrop-blur-[2px]" : "pointer-events-none absolute inset-0 opacity-0"} onClick={proceed} /><section aria-labelledby="popup-special-title" aria-modal="true" className={"relative w-full max-w-[480px] max-h-[94dvh] overflow-y-auto rounded-[23px] bg-[#fffdfb] text-[#35281e] shadow-2xl transition " + (show ? "pointer-events-auto" : "pointer-events-none opacity-0")} role="dialog"><button aria-label="Close winter special" className="absolute right-1 top-1 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-transparent text-[#35281e]" onClick={proceed} type="button"><IoCloseSharp className="text-2xl" /></button><PopupOffer close={() => proceed()} /></section></div>).then(onExit).finally(() => { open.current = false; });
   }, [onExit]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (!shown.current) openOffer();
+      if (!shown.current && !document.querySelector("#estimate:focus-within, #estimate[data-started]")) openOffer();
     }, 6000);
     return () => window.clearTimeout(timer);
   }, [openOffer]);
