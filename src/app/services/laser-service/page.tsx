@@ -54,6 +54,16 @@ function Gallery() {
 export default function LaserService() {
   return <main className="lr-page">
     <style>{`
+body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
+          body:has(.lr-page) #floatingEstimator { display: flex; justify-content: flex-end; padding: 12px 16px; }
+          body:has(.lr-page):has(#widget-floatingEstimator-mount:not(:empty)) #floatingEstimator { display: none; }
+          body:has(.lr-page) #widget-floatingEstimator-mount [class*="floatingEstimator-floatingContainer"],
+          body:has(.lr-page) #floatingEstimator > a { position: relative !important; inset: auto !important; }
+          @media (max-width: 639px) {
+            body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
+            body:has(.lr-page) #floatingEstimator { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+          }
+          
 .lr-page{background:#fbf0df;color:#35281e;padding-top:206px;font-family:Aptos,"Segoe UI",sans-serif}
 .lr-page .lr-hero{width:95%;max-width:1300px;margin:auto;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:linear-gradient(115deg,#e4cdb6,#ffe7d0);min-height:clamp(470px,43vw,620px);padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:white}
 .lr-hero:before,.lr-hero:after{content:"";position:absolute;inset:0;z-index:-1}
