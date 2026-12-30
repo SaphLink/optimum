@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useState } from "react";
+
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 const bookingUrl = "https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
@@ -16,46 +16,20 @@ const results = [
 ];
 
 function Gallery() {
-  const [index, setIndex] = useState(0);
-  const [wide, setWide] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 721px)");
-    const resize = () => setWide(desktop.matches);
-    resize();
-    desktop.addEventListener("change", resize);
-    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    return () => desktop.removeEventListener("change", resize);
-  }, []);
-  const step = wide ? 2 : 1;
-  const start = index - index % step;
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex(i => (i + step) % results.length);
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [playing, step]);
   return <section className="lr-gallery">
     <div className="lr-over">REAL RESULTS</div>
     <h2>Before &amp; After</h2>
-    <button type="button" className="lr-track" aria-label={playing ? "Pause results slideshow" : "Play results slideshow"}
-      onClick={() => setPlaying(!playing)}
-      onKeyDown={e => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          setIndex(i => (i + results.length + (e.key === "ArrowRight" ? step : -step)) % results.length);
-        }
-      }}>
+    <label className="lr-track">
+      <input type="checkbox" aria-label="Toggle results slideshow" />
       {results.map((item, i) =>
-        <span className="lr-pair" key={item.before} aria-hidden={i < start || i >= start + step}>
+        <span className="lr-pair" key={item.before} style={{animationDelay: (Math.floor(i / 2) * 5 - 20 - 1.2) + "s"}}>
           {(["before","after"] as const).map(stage =>
             <span key={stage}>
               <img src={"/images/beforeandafter/" + item[stage]} alt={item.title + " " + stage + " treatment"} />
               <b>{stage === "before" ? "Before" : "After"}</b>
             </span>)}
         </span>)}
-    </button>
+    </label>
   </section>;
 }
 
@@ -87,10 +61,24 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
 .lr-over{font-size:11px;color:#8a593d;font-weight:bold;letter-spacing:.22em}
 .lr-page .lr-track,.lr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .lr-page .lr-track{margin:30px auto 0;width:90%;max-width:850px;cursor:pointer;padding:0;border:0;background:none}
-.lr-pair{grid-area:1/1;opacity:1;z-index:2;transition:opacity 1.2s ease-in-out;gap:3px;overflow:hidden;border-radius:16px}
-.lr-pair[aria-hidden="true"]{opacity:0;z-index:1;transition-delay:1.2s;transition-duration:0s;pointer-events:none}
-@media(min-width:721px){.lr-pair:nth-child(even){grid-column:2}}
-@media(prefers-reduced-motion:reduce){.lr-pair,.lr-pair[aria-hidden="true"]{transition:none}}
+.lr-track{position:relative;isolation:isolate}
+.lr-track input{position:absolute;width:1px;height:1px;opacity:0}
+.lr-track:focus-within{outline:2px solid #70432b;outline-offset:4px}
+.lr-pair{grid-area:1/1;opacity:0;animation:lrDesktop 20s linear infinite;gap:3px;overflow:hidden;border-radius:16px}
+.lr-track input:checked~.lr-pair{animation-play-state:paused}
+@keyframes lrDesktop{0%{opacity:0;z-index:2}6%,24.99%{opacity:1;z-index:2}25%,31%{opacity:1;z-index:1}31.01%,100%{opacity:0;z-index:1}}
+@keyframes lrPhone{0%{opacity:0;z-index:2}3%,12.49%{opacity:1;z-index:2}12.5%,15.5%{opacity:1;z-index:1}15.51%,100%{opacity:0;z-index:1}}
+@media(min-width:721px){.lr-pair:nth-of-type(even){grid-column:2}}
+@media(max-width:720px){.lr-pair{animation-name:lrPhone;animation-duration:40s}
+.lr-pair:nth-of-type(1){animation-delay:-41.2s!important}
+.lr-pair:nth-of-type(2){animation-delay:-36.2s!important}
+.lr-pair:nth-of-type(3){animation-delay:-31.2s!important}
+.lr-pair:nth-of-type(4){animation-delay:-26.2s!important}
+.lr-pair:nth-of-type(5){animation-delay:-21.2s!important}
+.lr-pair:nth-of-type(6){animation-delay:-16.2s!important}
+.lr-pair:nth-of-type(7){animation-delay:-11.2s!important}
+.lr-pair:nth-of-type(8){animation-delay:-6.2s!important}}
+@media(prefers-reduced-motion:reduce){.lr-track input:not(:checked)~.lr-pair{animation-play-state:paused}.lr-track input:checked~.lr-pair{animation-play-state:running}}
 .lr-pair>span{position:relative;aspect-ratio:3/4;overflow:hidden}
 .lr-page .lr-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lr-page .lr-pair img[src$="client-face-july-after.jpg"]{object-position:50% 34%}
