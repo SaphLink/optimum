@@ -154,9 +154,7 @@ export default function Navbar() {
 										style={{
 											background:
 												"linear-gradient(to right, rgb(251, 235, 213), rgb(247, 236, 222))",
-											fontFamily: "Raleway",
-											fontWeight: 600,
-											letterSpacing: "0.3rem",
+											font: "inherit", letterSpacing: "inherit", textTransform: "uppercase", whiteSpace: "normal",
 										}}
 									>
 										<Link
