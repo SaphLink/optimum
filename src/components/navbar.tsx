@@ -97,14 +97,14 @@ export default function Navbar() {
 						<li>
 							<a
 								href="tel:516-495-4908"
-								className={styles.myPhone}
+								className={styles.myLink} title="516-495-4908" aria-label="Call Us Now at 516-495-4908"
 								style={{
 									display: "flex",
 									gap: "1rem",
 									alignItems: "center",
 								}}
 							>
-								<FaPhoneAlt size={25} /> 516-495-4908
+								<FaPhoneAlt aria-hidden="true" size={19} /> CALL US NOW
 							</a>
 						</li>
 						<li>
