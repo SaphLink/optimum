@@ -61,7 +61,7 @@ function Gallery() {
 
 export default function LaserService() {
   return <main className="lr-page">
-    <style>{`
+    <style dangerouslySetInnerHTML={{__html: `
 body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
           body:has(.lr-page) #floatingEstimator { display: flex; justify-content: flex-end; padding: 12px 16px; }
           body:has(.lr-page):has(#widget-floatingEstimator-mount:not(:empty)) #floatingEstimator { display: none; }
@@ -120,7 +120,7 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
 }
 @media(max-width:720px){.lr-page .lr-track{grid-template-columns:1fr}}
 @media(max-width:639px){.lr-page{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
-`}</style>
+`}} />
     <section className="lr-hero">
       <small>FDA CLEARED · CYNOSURE ELITE+</small>
       <h1>Laser Hair Removal</h1>
