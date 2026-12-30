@@ -101,13 +101,26 @@ export default function Home() {
 
     <section className="bg-[#fffaf5] px-5 py-16 sm:px-8"><div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-16"><div><p className="text-xs font-bold tracking-[0.25em] text-[#8a593d]">MANHASSET · LONG ISLAND</p><h2 className="mt-4 text-4xl leading-tight sm:text-5xl" style={serif}>Laser Hair Removal in <em className="font-normal text-[#ae7c50]">Manhasset, NY</em></h2><p className="mt-6 max-w-xl text-lg leading-relaxed text-[#5b4638]">Personalized laser hair removal near Great Neck, Roslyn, Port Washington, Garden City, and nearby Nassau County communities. Every plan is tailored to your goals, skin, hair, schedule, and comfort.</p></div><div><p className="text-xs font-bold tracking-[0.25em] text-[#8a593d]">OUR LASER TECHNOLOGY</p><h2 className="mt-4 text-4xl leading-tight sm:text-5xl" style={serif}>Cynosure Elite+ <em className="font-normal text-[#ae7c50]">Dual-Wavelength Laser</em></h2><p className="mt-6 max-w-xl text-lg leading-relaxed text-[#5b4638]">Laser hair removal uses concentrated light to target pigment in the hair. That light converts to heat, damaging the follicle to reduce future hair growth. Because hairs grow in different cycles, a series of treatments is needed.</p><p className="mt-4 max-w-xl text-lg leading-relaxed text-[#5b4638]">We use the FDA-cleared Cynosure Elite+, a professional-grade system that pairs two established laser wavelengths: 755 nm Alexandrite and 1064 nm Nd:YAG. The platform can be used across all six Fitzpatrick skin types. We assess your skin tone and hair type to select the appropriate wavelength and settings for your treatment.</p><p className="mt-4 text-lg leading-relaxed text-[#5b4638]">Cool air flows throughout your session to help keep the skin comfortable as the laser targets the hair follicles.</p></div></div><div className="mx-auto mt-12 max-w-6xl rounded-2xl border border-[#eadbcd] bg-white p-7 sm:p-9"><p className="text-xs font-bold tracking-[0.25em] text-[#8a593d]">POPULAR TREATMENT AREAS</p><div className="mt-5 flex flex-wrap gap-3">{["Face & upper lip", "Underarms", "Bikini & Brazilian", "Legs", "Back & shoulders", "Arms & chest"].map((area) => <span key={area} className="rounded-full bg-[#f5e7d6] px-4 py-2 font-semibold text-[#5b4638]">{area}</span>)}</div></div></section>
 
-    <section className="bg-white px-5 py-16 sm:px-8"><div className="mx-auto max-w-5xl text-center">
+    <section className="bg-white pt-16"><div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
       <p className="text-xs font-bold tracking-[0.25em] text-[#8a593d]">WHY OPTIMUM LASER</p>
       <h2 className="mt-4 text-4xl leading-tight sm:text-6xl" style={serif}>Personalized care. <em className="font-normal text-[#ae7c50]">Proven results.</em></h2>
       <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[#5b4638]">We don't treat clients like numbers—we treat them like family. Every visit includes personalized, one-on-one care focused on your goals, comfort, and achieving the best possible results for you.</p>
       <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[#5b4638]">Spend less time shaving and waxing, and more time enjoying smoother skin. Laser hair removal offers long-term hair reduction with a plan tailored to your skin, hair, and goals.</p>
-      <div className="mt-9 grid gap-4 text-left sm:grid-cols-3"><div className="rounded-2xl bg-[#fbf0df] p-6"><b className="text-2xl" style={serif}>15+ years</b><p className="mt-2 text-sm leading-relaxed text-[#5b4638]">of expertise and thoughtful, individualized treatment.</p></div><div className="rounded-2xl bg-[#fbf0df] p-6"><b className="text-2xl" style={serif}>4.9-star</b><p className="mt-2 text-sm leading-relaxed text-[#5b4638]">Google rating from over 300 reviews.</p></div><div className="rounded-2xl bg-[#fbf0df] p-6"><b className="text-2xl" style={serif}>All skin types</b><p className="mt-2 text-sm leading-relaxed text-[#5b4638]">receive a treatment plan tailored to their needs.</p></div></div>
-    </div></section>
+    </div>
+      <style dangerouslySetInnerHTML={{__html: `
+        #ol-why-strip{margin-top:36px;background:#fbf0df;border-block:1px solid #eadbcd;color:#35281e}
+        #ol-why-strip ul{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;align-items:center;gap:18px;margin:0 auto;max-width:1180px;padding:26px 32px;list-style:none}
+        #ol-why-strip li{display:flex;align-items:center;gap:11px;font:600 18px/1.35 Aptos,'Segoe UI',sans-serif}
+        #ol-why-strip svg{flex:none;width:22px;height:22px;color:#96613d}
+        @media(max-width:930px){#ol-why-strip ul{max-width:590px;grid-template-columns:1fr 1fr;padding:22px 24px}#ol-why-strip li{font-size:16px}}
+        @media(max-width:520px){#ol-why-strip ul{padding:20px 15px;gap:18px 12px}#ol-why-strip li{font-size:15px;gap:8px;text-wrap:balance}#ol-why-strip svg{width:18px;height:18px}}
+      `}} />
+      <div id="ol-why-strip"><ul aria-label="Why Optimum Laser">
+        {["15+ Years of Expertise", "4.9★ Google Rating", "300+ Reviews", "Safe for All Skin Types"].map(highlight => (
+          <li key={highlight}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.7 12 3.5 3.5 7.1-7.2" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg><span>{highlight}</span></li>
+        ))}
+      </ul></div>
+    </section>
 
     <ResultsCarousel />
 
