@@ -121,7 +121,14 @@ export default function Home() {
         .ol-why-strip li{display:flex;align-items:center;gap:11px;font:600 18px/1.35 Aptos,'Segoe UI',sans-serif}
         .ol-why-strip svg{flex:none;width:22px;height:22px;color:#96613d}
         @media(max-width:930px){.ol-why-strip ul{max-width:590px;grid-template-columns:1fr 1fr;padding:22px 24px}.ol-why-strip li{font-size:16px}}
-        @media(max-width:520px){.ol-why-strip ul{padding:20px 15px;gap:18px 12px}.ol-why-strip li{font-size:15px;gap:8px;text-wrap:balance}.ol-why-strip svg{width:18px;height:18px}}
+        @media(max-width:639px){
+          .ol-why-strip{margin-top:24px}
+          .ol-why-strip ul{display:flex;justify-content:flex-start;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:12px 0;gap:0;scrollbar-color:#cfb398 transparent}
+          .ol-why-strip li{flex:0 0 50%;justify-content:center;white-space:nowrap;gap:6px;font:400 clamp(12px,3.55vw,15px)/1.35 Arial,sans-serif}
+          .ol-why-strip li:nth-child(odd){scroll-snap-align:start}
+          .ol-why-strip svg{width:1.12em;height:1.12em}
+          @media(max-width:349px){.ol-why-strip li{font-size:11.5px;gap:4px}}
+        }
       `}} />
       <WhyStrip />
     </section>
