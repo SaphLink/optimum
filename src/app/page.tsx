@@ -10,6 +10,14 @@ import { useOfferPopup } from "./popup";
 const serif = { fontFamily: "Georgia, Times New Roman, serif" };
 const bookingUrl = "https://plugin.myonlineappointment.com/External/BookingPlugin/?sid=0&guid=dc3faad1-130b-4594-9fd0-27c386264ba3&customerId=29772";
 
+function WhyStrip() {
+  return <div className="ol-why-strip"><ul aria-label="Why Optimum Laser">
+        {["15+ Years of Expertise", "4.9★ Google Rating", "300+ Reviews", "Safe for All Skin Types"].map(highlight => (
+          <li key={highlight}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.7 12 3.5 3.5 7.1-7.2" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg><span>{highlight}</span></li>
+        ))}
+      </ul></div>;
+}
+
 export default function Home() {
   const montage = useRef<HTMLVideoElement>(null);
   const [showPackageOffer, setShowPackageOffer] = useState(false);
@@ -79,14 +87,14 @@ export default function Home() {
         </div>
       </div>
     </section>
-    <section className="mx-auto grid max-w-6xl gap-7 px-5 pb-14 pt-12 sm:px-8 sm:pt-16 lg:pb-20">
+    <section className="mx-auto grid max-w-6xl gap-7 px-5 pt-12 sm:px-8 sm:pt-16">
       <div>
         <p className="text-xs font-bold tracking-[0.26em] text-[#8a593d]">MANHASSET · LONG ISLAND</p>
         <h2 className="mt-4 max-w-3xl text-5xl leading-[.98] tracking-[-0.04em] sm:text-7xl" style={serif}>Laser hair removal that feels <em className="font-normal text-[#ae7c50]">personal.</em></h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#5b4638]">Personalized laser hair removal using the FDA-cleared Cynosure Elite+ system. Every treatment plan is personalized for your skin type, hair type, goals, and comfort—so you can feel confident from consultation to results.</p>
-        <div className="mt-7 flex flex-wrap gap-2 text-xs font-bold tracking-[0.1em] text-[#70432b]"><span className="rounded-full bg-white px-3 py-2">4.9★ GOOGLE RATING</span><span className="rounded-full bg-white px-3 py-2">300+ REVIEWS</span><span className="rounded-full bg-white px-3 py-2">15+ YEARS</span><span className="rounded-full bg-white px-3 py-2">ALL SKIN TYPES</span></div>
       </div>
     </section>
+    <div className="pb-10"><WhyStrip /></div>
 <style>{"#estimate{background:#fbefde;padding:0 5% 55px;color:#35281e;font:16px/1.5 \"Segoe UI\",Arial}#estimate form{margin:auto;max-width:1120px;display:grid;grid-template-columns:2fr 3fr;gap:5%;padding:44px;background:#fffaf5;border:1px solid #ebd3b8;border-radius:24px;align-items:center}\n#estimate h2{font:normal clamp(32px,3.4vw,52px)/1.04 Georgia;letter-spacing:-.04em;margin:12px 0 18px}#estimate em{color:#ad7040}#estimate b{font:700 11px Arial;letter-spacing:2px;color:#94512f}\n#estimate .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}#estimate label{font-size:14px;font-weight:600;min-width:0}#estimate input,#estimate select{display:block;margin-top:5px;background:white;padding:10px;border:1px solid #dac4af;border-radius:9px;width:100%;min-height:46px;font:normal 16px Arial;color:#39271f}#estimate .wide{grid-column:1/-1}\n#estimate button{border-radius:11px;background:#35281e;color:white;padding:14px;font-weight:bold}#estimate small{font-size:13px;color:#6e5241;font-weight:400}#estimate .fine{text-align:center;line-height:1.35}@media(max-width:800px){#estimate form{display:block;padding:22px 17px}#estimate .fields{margin-top:18px;gap:10px;grid-template-columns:1fr}#estimate{padding:0 14px 32px;font-size:15px}#estimate h2{margin:8px 0 10px}}\n#estimate{scroll-margin-top:155px}#estimate input,#estimate select{scroll-margin:160px 0 100px}@media(max-width:800px){#estimate{scroll-margin-top:110px;padding-bottom:105px}}"}</style>
 <section id="estimate" tabIndex={-1} onInput={event => {event.currentTarget.dataset.started="yes";}}><ProtectedLeadForm action="https://api.web3forms.com/submit" method="POST"><input type="hidden" name="access_key" value="a716156d-540b-46e2-b5c5-92fe9efc84c5"/><input type="hidden" name="redirect" value="https://optimumlaserhairremoval.com/thank-you?form=pricing"/><input type="hidden" name="subject" value="Optimum Laser | Homepage pricing inquiry"/><input type="hidden" name="from_name" value="Optimum Laser Website"/><input type="hidden" name="form_source" value="Homepage pricing"/>
 <div><b>PERSONALIZED PRICING</b><h2>Interested in <em>laser hair removal?</em></h2><p>Tell us which area you’re considering. We’ll text you pricing and current specials. No obligation to purchase.</p></div>
@@ -108,18 +116,14 @@ export default function Home() {
       <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[#5b4638]">Spend less time shaving and waxing, and more time enjoying smoother skin. Laser hair removal offers long-term hair reduction with a plan tailored to your skin, hair, and goals.</p>
     </div>
       <style dangerouslySetInnerHTML={{__html: `
-        #ol-why-strip{margin-top:36px;background:#fbf0df;border-block:1px solid #eadbcd;color:#35281e}
-        #ol-why-strip ul{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;align-items:center;gap:18px;margin:0 auto;max-width:1180px;padding:26px 32px;list-style:none}
-        #ol-why-strip li{display:flex;align-items:center;gap:11px;font:600 18px/1.35 Aptos,'Segoe UI',sans-serif}
-        #ol-why-strip svg{flex:none;width:22px;height:22px;color:#96613d}
-        @media(max-width:930px){#ol-why-strip ul{max-width:590px;grid-template-columns:1fr 1fr;padding:22px 24px}#ol-why-strip li{font-size:16px}}
-        @media(max-width:520px){#ol-why-strip ul{padding:20px 15px;gap:18px 12px}#ol-why-strip li{font-size:15px;gap:8px;text-wrap:balance}#ol-why-strip svg{width:18px;height:18px}}
+        .ol-why-strip{margin-top:36px;background:#fbf0df;border-block:1px solid #eadbcd;color:#35281e}
+        .ol-why-strip ul{display:grid;grid-template-columns:repeat(4,max-content);justify-content:space-between;align-items:center;gap:18px;margin:0 auto;max-width:1180px;padding:26px 32px;list-style:none}
+        .ol-why-strip li{display:flex;align-items:center;gap:11px;font:600 18px/1.35 Aptos,'Segoe UI',sans-serif}
+        .ol-why-strip svg{flex:none;width:22px;height:22px;color:#96613d}
+        @media(max-width:930px){.ol-why-strip ul{max-width:590px;grid-template-columns:1fr 1fr;padding:22px 24px}.ol-why-strip li{font-size:16px}}
+        @media(max-width:520px){.ol-why-strip ul{padding:20px 15px;gap:18px 12px}.ol-why-strip li{font-size:15px;gap:8px;text-wrap:balance}.ol-why-strip svg{width:18px;height:18px}}
       `}} />
-      <div id="ol-why-strip"><ul aria-label="Why Optimum Laser">
-        {["15+ Years of Expertise", "4.9★ Google Rating", "300+ Reviews", "Safe for All Skin Types"].map(highlight => (
-          <li key={highlight}><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.7 12 3.5 3.5 7.1-7.2" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg><span>{highlight}</span></li>
-        ))}
-      </ul></div>
+      <WhyStrip />
     </section>
 
     <ResultsCarousel />
