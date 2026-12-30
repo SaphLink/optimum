@@ -17,17 +17,25 @@ const results = [
 
 function Gallery() {
   const [index, setIndex] = useState(0);
+  const [wide, setWide] = useState(false);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 721px)");
+    const resize = () => setWide(desktop.matches);
+    resize();
+    desktop.addEventListener("change", resize);
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return () => desktop.removeEventListener("change", resize);
   }, []);
+  const step = wide ? 2 : 1;
+  const start = index - index % step;
   useEffect(() => {
     if (!playing) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) setIndex(i => (i + (window.innerWidth > 720 ? 2 : 1)) % results.length);
+      if (!document.hidden) setIndex(i => (i + step) % results.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [playing]);
+  }, [playing, step]);
   return <section className="lr-gallery">
     <div className="lr-over">REAL RESULTS</div>
     <h2>Before &amp; After</h2>
@@ -36,11 +44,11 @@ function Gallery() {
       onKeyDown={e => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
-          setIndex(i => (i + results.length + (e.key === "ArrowRight" ? 1 : -1)) % results.length);
+          setIndex(i => (i + results.length + (e.key === "ArrowRight" ? step : -step)) % results.length);
         }
       }}>
-      {[results[index], results[(index + 1) % results.length]].map(item =>
-        <span className="lr-pair" key={item.before}>
+      {results.map((item, i) =>
+        <span className="lr-pair" key={item.before} aria-hidden={i < start || i >= start + step}>
           {(["before","after"] as const).map(stage =>
             <span key={stage}>
               <img src={"/images/beforeandafter/" + item[stage]} alt={item.title + " " + stage + " treatment"} />
@@ -79,7 +87,10 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
 .lr-over{font-size:11px;color:#8a593d;font-weight:bold;letter-spacing:.22em}
 .lr-page .lr-track,.lr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .lr-page .lr-track{margin:30px auto 0;width:90%;max-width:850px;cursor:pointer;padding:0;border:0;background:none}
-.lr-pair{gap:3px;overflow:hidden;border-radius:16px}
+.lr-pair{grid-area:1/1;opacity:1;z-index:2;transition:opacity 1.2s ease-in-out;gap:3px;overflow:hidden;border-radius:16px}
+.lr-pair[aria-hidden="true"]{opacity:0;z-index:1;transition-delay:1.2s;transition-duration:0s;pointer-events:none}
+@media(min-width:721px){.lr-pair:nth-child(even){grid-column:2}}
+@media(prefers-reduced-motion:reduce){.lr-pair,.lr-pair[aria-hidden="true"]{transition:none}}
 .lr-pair>span{position:relative;aspect-ratio:3/4;overflow:hidden}
 .lr-page .lr-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lr-page .lr-pair img[src$="client-face-july-after.jpg"]{object-position:50% 34%}
@@ -107,7 +118,7 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
 .lr-split{grid-template-columns:1fr;gap:8px}.lr-section{padding:38px 6%}
 .lr-page .lr-section p{font-size:16px}.lr-page .lr-btn{padding:15px 18px}
 }
-@media(max-width:720px){.lr-page .lr-track{grid-template-columns:1fr}.lr-pair:nth-child(2){display:none}}
+@media(max-width:720px){.lr-page .lr-track{grid-template-columns:1fr}}
 @media(max-width:639px){.lr-page{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
 `}</style>
     <section className="lr-hero">
@@ -122,6 +133,7 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
       <div><div className="lr-over">OPTIMUM LASER · MANHASSET</div>
         <h2>How Our <em>Laser Works</em></h2>
         <p>For over 15 years, we’ve specialized in laser hair removal for women and men. Our FDA-cleared, medical-grade Cynosure Elite+ targets pigment in the hair follicle for permanent hair reduction. You may notice less regrowth after your first session.</p>
+        <p>For years, we’ve helped many clients with PCOS reduce stubborn hair growth, especially on the chin and upper lip. Hormonal hair growth can take more sessions, so we adjust your treatment plan as we see how your hair responds.</p>
         <p>Most visits take 5 minutes to an hour, depending on the area.</p>
       </div>
       <div>
