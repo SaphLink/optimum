@@ -22,7 +22,7 @@ function Gallery() {
     <label className="lr-track">
       <input type="checkbox" aria-label="Toggle results slideshow" />
       {results.map((item, i) =>
-        <span className="lr-pair" key={item.before} style={{animationDelay: (Math.floor(i / 2) * 5 - 20 - 1.2) + "s"}}>
+        <span className="lr-pair" key={item.before} style={{animationDelay: (i * 5 - 41.2) + "s"}}>
           {(["before","after"] as const).map(stage =>
             <span key={stage}>
               <img src={"/images/beforeandafter/" + item[stage]} alt={item.title + " " + stage + " treatment"} />
@@ -61,23 +61,25 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
 .lr-over{font-size:11px;color:#8a593d;font-weight:bold;letter-spacing:.22em}
 .lr-page .lr-track,.lr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .lr-page .lr-track{margin:30px auto 0;width:90%;max-width:850px;cursor:pointer;padding:0;border:0;background:none}
-.lr-track{position:relative;isolation:isolate}
+.lr-track{position:relative;isolation:isolate;overflow:hidden}
 .lr-track input{position:absolute;width:1px;height:1px;opacity:0}
 .lr-track:focus-within{outline:2px solid #70432b;outline-offset:4px}
-.lr-pair{grid-area:1/1;opacity:0;animation:lrDesktop 20s linear infinite;gap:3px;overflow:hidden;border-radius:16px}
+.lr-pair{grid-area:1/1;animation:lrDesktop 40s ease-in-out infinite;gap:3px;overflow:hidden;border-radius:16px}
 .lr-track input:checked~.lr-pair{animation-play-state:paused}
-@keyframes lrDesktop{0%{opacity:0;z-index:2}6%,24.99%{opacity:1;z-index:2}25%,31%{opacity:1;z-index:1}31.01%,100%{opacity:0;z-index:1}}
-@keyframes lrPhone{0%{opacity:0;z-index:2}3%,12.49%{opacity:1;z-index:2}12.5%,15.5%{opacity:1;z-index:1}15.51%,100%{opacity:0;z-index:1}}
-@media(min-width:721px){.lr-pair:nth-of-type(even){grid-column:2}}
-@media(max-width:720px){.lr-pair{animation-name:lrPhone;animation-duration:40s}
-.lr-pair:nth-of-type(1){animation-delay:-41.2s!important}
-.lr-pair:nth-of-type(2){animation-delay:-36.2s!important}
-.lr-pair:nth-of-type(3){animation-delay:-31.2s!important}
-.lr-pair:nth-of-type(4){animation-delay:-26.2s!important}
-.lr-pair:nth-of-type(5){animation-delay:-21.2s!important}
-.lr-pair:nth-of-type(6){animation-delay:-16.2s!important}
-.lr-pair:nth-of-type(7){animation-delay:-11.2s!important}
-.lr-pair:nth-of-type(8){animation-delay:-6.2s!important}}
+@keyframes lrDesktop{
+  0%,100%{transform:translateX(calc(-100% - 18px))}
+  3%,12.5%{transform:translateX(0)}
+  15.5%,25%{transform:translateX(calc(100% + 18px))}
+  28%,50%{transform:translateX(calc(200% + 36px));animation-timing-function:step-end}
+  51%{transform:translateX(calc(-100% - 18px))}
+}
+@keyframes lrPhone{
+  0%,100%{transform:translateX(calc(-100% - 18px))}
+  3%,12.5%{transform:translateX(0)}
+  15.5%,50%{transform:translateX(calc(100% + 18px));animation-timing-function:step-end}
+  51%{transform:translateX(calc(-100% - 18px))}
+}
+@media(max-width:720px){.lr-pair{animation-name:lrPhone}}
 @media(prefers-reduced-motion:reduce){.lr-track input:not(:checked)~.lr-pair{animation-play-state:paused}.lr-track input:checked~.lr-pair{animation-play-state:running}}
 .lr-pair>span{position:relative;aspect-ratio:3/4;overflow:hidden}
 .lr-page .lr-pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
