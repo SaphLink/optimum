@@ -127,7 +127,7 @@ body:has(.lr-page) #widget-floatingEstimator-mount:not(:empty),
       <div>
         <p>We personalize treatments for all skin types. We choose between Alexandrite (755 nm) and Nd:YAG (1064 nm) based on your skin tone, hair color and thickness. We adjust the settings for each area and use cooling to keep you comfortable.</p>
         <p>We treat all areas of the body suitable for laser hair removal, including the upper lip, face, underarms, arms, bikini line, Brazilian, chest, back and legs.</p>
-        <p>Not sure if you’re a candidate for laser hair removal? <a className="lr-link" href={bookingUrl}>Book a free assessment now.</a> No obligation to purchase.</p>
+        <p>Not sure if you’re a candidate for laser hair removal? <a className="lr-link" href="/contact-us">Book a free assessment now.</a> No obligation to purchase.</p>
         <div className="lr-links"><a className="lr-btn" href={bookingUrl}>Book Now</a><a className="lr-link" href="/special-offers">View Package Prices</a></div>
       </div>
     </div></section>
